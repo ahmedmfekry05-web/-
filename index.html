@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سكرو أونلاين</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
+    .card { max-width: 680px; margin: 0 auto; background: #1e293b; border-radius: 16px; padding: 24px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+    h1 { margin-top: 0; font-size: 1.6rem; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+    input, button { padding: 10px 14px; border-radius: 10px; border: 1px solid #334155; font-size: 1rem; }
+    input { background: #0f172a; color: #fff; flex: 1; min-width: 180px; }
+    button { background: #22c55e; color: #052e16; font-weight: 700; cursor: pointer; border: none; }
+    .hand { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .slot { background: #334155; border-radius: 12px; padding: 16px 14px; min-width: 92px; text-align: center; cursor: pointer; }
+    .muted { color: #94a3b8; font-size: .92rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>سكرو أونلاين (نسخة سريعة)</h1>
+    <p class="muted">أنشئ كود روم وابعت رابط الصفحة لصحابك. اضغط على الكروت لتقليبها واختبار التوزيع.</p>
+    <div class="row">
+      <input id="roomCode" placeholder="مثال: MANDO" maxlength="8" />
+      <button onclick="deal()">توزيع كروت</button>
+    </div>
+    <div id="status" class="muted">جاهز للتوزيع</div>
+    <div id="hand" class="hand"></div>
+  </div>
+  <script>
+    const deckPool = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'كعب داير', 'خد وهات', 'سكرو درايفر', 'بصرة -1'];
+    function deal() {
+      const code = (document.getElementById('roomCode').value || 'ROOM').trim().toUpperCase();
+      const hand = document.getElementById('hand');
+      hand.innerHTML = '';
+      for (let i = 0; i < 4; i++) {
+        const val = deckPool[Math.floor(Math.random() * deckPool.length)];
+        const el = document.createElement('div');
+        el.className = 'slot';
+        el.textContent = '🂠';
+        el.onclick = () => { el.textContent = el.textContent === '🂠' ? val : '🂠'; };
+        hand.appendChild(el);
+      }
+      document.getElementById('status').textContent = 'الروم: ' + code + ' — تم توزيع 4 كروت (اضغط على الكرت لكشفه)';
+    }
+  </script>
+</body>
+</html>
